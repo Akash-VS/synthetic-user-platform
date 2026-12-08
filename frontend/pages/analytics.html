@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics & Reports | PersonaForge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/analytics.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="analytics-layout">
+
+    <aside class="analytics-sidebar">
+        <a href="../workspace.html" class="analytics-brand">
+            <span class="brand-mark">P</span>
+            <span>PersonaForge</span>
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav>
+            <a href="../workspace.html" class="side-link">Dashboard</a>
+
+            <a href="analytics.html" class="side-link active">Analytics & Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            <span id="apiStatus">Checking API...</span>
+        </div>
+    </aside>
+
+    <main class="analytics-main">
+
+        <header class="analytics-header">
+            <div>
+                <p class="eyebrow">MILESTONE 4</p>
+                <h1>Analytics & Reports</h1>
+                <p class="page-subtitle">
+                    Understand simulation performance, evaluate persona consistency
+                    and generate research reports.
+                </p>
+            </div>
+
+            <button class="btn btn-secondary" id="refreshBtn">
+                ↻ Refresh Data
+            </button>
+        </header>
+
+        <div id="globalMessage" class="message hidden"></div>
+
+        <!-- Dashboard metrics -->
+        <section class="metrics-grid">
+
+            <article class="metric-card">
+                <span class="metric-icon">📊</span>
+                <p>Total Reports</p>
+                <h2 id="totalReports">—</h2>
+                <span class="metric-note">Generated research reports</span>
+            </article>
+
+            <article class="metric-card">
+                <span class="metric-icon">🧪</span>
+                <p>Simulated Users</p>
+                <h2 id="totalUsers">—</h2>
+                <span class="metric-note">Users represented in reports</span>
+            </article>
+
+            <article class="metric-card">
+                <span class="metric-icon">⭐</span>
+                <p>Average Satisfaction</p>
+                <h2 id="averageSatisfaction">—</h2>
+                <span class="metric-note">Average reported satisfaction</span>
+            </article>
+
+            <article class="metric-card">
+                <span class="metric-icon">🧠</span>
+                <p>Consistency Score</p>
+                <h2 id="consistencyScore">—</h2>
+                <span class="metric-note">Latest persona evaluation</span>
+            </article>
+
+        </section>
+
+        <!-- Report generation -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RESEARCH OUTPUT</p>
+                    <h2>Generate Research Report</h2>
+                    <p>Generate a downloadable JSON and PDF report from a completed simulation.</p>
+                </div>
+            </div>
+
+            <label for="simulationJson">Simulation Result JSON</label>
+
+            <textarea
+                id="simulationJson"
+                rows="10"
+                placeholder='Paste the complete simulation result returned by the Website Research simulation API...'
+            ></textarea>
+
+            <div class="form-footer">
+                <span class="helper-text">
+                    Use the complete response from POST /api/websites/simulate.
+                </span>
+                <button class="btn btn-primary" id="generateReportBtn">
+                    Generate Report
+                </button>
+            </div>
+
+            <div id="generatedReport" class="generated-report hidden"></div>
+        </section>
+
+        <!-- Reports history -->
+        <section class="panel">
+            <div class="section-heading section-heading-row">
+                <div>
+                    <p class="eyebrow">REPORT LIBRARY</p>
+                    <h2>Research Reports</h2>
+                    <p>View previously generated reports and download their files.</p>
+                </div>
+                <button class="btn btn-secondary" id="loadReportsBtn">Load Reports</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Product</th>
+                            <th>Simulation ID</th>
+                            <th>Users</th>
+                            <th>Satisfaction</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportsTable">
+                        <tr>
+                            <td colspan="7" class="empty-cell">Loading reports...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Persona consistency evaluation -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">REALISM EVALUATION</p>
+                    <h2>Persona Consistency Evaluation</h2>
+                    <p>Check whether simulated responses align with a persona's psychological profile.</p>
+                </div>
+            </div>
+
+            <div class="evaluation-grid">
+
+                <div class="form-group">
+                    <label for="evalPersonaId">Persona ID</label>
+                    <input id="evalPersonaId" type="number" min="1" placeholder="Enter persona ID">
+                </div>
+
+                <div class="form-group">
+                    <label for="riskTolerance">Risk Tolerance</label>
+                    <input id="riskTolerance" type="text" placeholder="Example: Low">
+                </div>
+
+                <div class="form-group">
+                    <label for="decisionStyle">Decision Style</label>
+                    <input id="decisionStyle" type="text" placeholder="Example: Guidance-seeking">
+                </div>
+
+                <div class="form-group">
+                    <label for="experienceLevel">Experience Level</label>
+                    <input id="experienceLevel" type="text" placeholder="Example: Beginner">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="evaluationResponses">Simulated Responses</label>
+                <textarea
+                    id="evaluationResponses"
+                    rows="6"
+                    placeholder="Enter one response per line..."
+                ></textarea>
+                <span class="helper-text">Each non-empty line becomes one response object with an experience field.</span>
+            </div>
+
+            <button class="btn btn-primary" id="evaluateBtn">
+                Evaluate Consistency
+            </button>
+
+            <div id="consistencyResult" class="result-container hidden"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="analytics-footer">
+            PersonaForge · Analytics & Reports
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/analytics.js"></script>
+</body>
+</html>

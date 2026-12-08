@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personas | PersonaForge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/personas.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">P</span>
+            <span>Persona<span class="brand-highlight">Forge</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="../workspace.html" class="nav-link">
+                <span>⌂</span> Overview
+            </a>
+            <a href="personas.html" class="nav-link active">
+                <span>♙</span> Personas
+            </a>
+            
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="api-status">
+                <span class="status-indicator" id="apiIndicator"></span>
+                <div>
+                    <strong id="apiStatus">Checking API...</strong>
+                    <small>Backend connection</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            <div class="breadcrumb">Workspace <span>/</span> Personas</div>
+            <div class="topbar-right">
+                <span class="topbar-tag">MILESTONE 01</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">MILESTONE 01 · PERSONA MANAGEMENT</div>
+                    <h1>Manage your <span>personas.</span></h1>
+                    <p>Create, organize, and manage synthetic users with demographic and behavioral profiles.</p>
+                </div>
+
+                <button class="primary-button" id="openCreateModal">
+                    <span>＋</span> Create Persona
+                </button>
+            </div>
+
+            <!-- Milestone progress -->
+            <section class="milestone-card">
+                <div class="milestone-top">
+                    <div>
+                        <span class="milestone-label">CURRENT MILESTONE</span>
+                        <h3>Persona Foundation</h3>
+                        <p>Build the foundation for synthetic user research.</p>
+                    </div>
+                    <div class="milestone-number">01<span>/04</span></div>
+                </div>
+
+                <div class="milestone-progress">
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:25%"></div>
+                    </div>
+                    <span>Milestone 1 of 4</span>
+                </div>
+
+                <div class="milestone-tasks">
+                    <div class="task-item completed">
+                        <span class="task-check">✓</span>
+                        <span>Research methodologies</span>
+                    </div>
+                    <div class="task-item completed">
+                        <span class="task-check">✓</span>
+                        <span>Persona data models</span>
+                    </div>
+                    <div class="task-item">
+                        <span class="task-check">3</span>
+                        <span>Profile generation</span>
+                    </div>
+                    <div class="task-item">
+                        <span class="task-check">4</span>
+                        <span>Storage and lifecycle</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <div>
+                        <p>Total Personas</p>
+                        <h2 id="totalPersonas">0</h2>
+                        <small>All created profiles</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Active Personas</p>
+                        <h2 id="activePersonas">0</h2>
+                        <small>Available for research</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">◉</div>
+                    <div>
+                        <p>Archived</p>
+                        <h2 id="archivedPersonas">0</h2>
+                        <small>Inactive profiles</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon cyan">✦</div>
+                    <div>
+                        <p>Profile Coverage</p>
+                        <h2 id="profileCoverage">0%</h2>
+                        <small>Profile completeness</small>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Persona management -->
+            <section class="personas-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Persona Library</h2>
+                        <p>Your synthetic user profiles</p>
+                    </div>
+                    <button class="secondary-button" id="refreshButton">↻ Refresh</button>
+                </div>
+
+                <div class="filter-toolbar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="searchInput" placeholder="Search personas by name, role, or location...">
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="all">All personas</option>
+                        <option value="active">Active</option>
+                        <option value="archived">Archived</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="name">Name A–Z</option>
+                    </select>
+                </div>
+
+                <div class="personas-grid" id="personasGrid">
+                    <div class="loading-state">
+                        <div class="loader"></div>
+                        <p>Loading personas...</p>
+                    </div>
+                </div>
+
+                <div class="empty-state hidden" id="emptyState">
+                    <div class="empty-icon">♙</div>
+                    <h3>No personas found</h3>
+                    <p>Create your first synthetic persona to get started.</p>
+                    <button class="primary-button" id="emptyCreateButton">＋ Create Persona</button>
+                </div>
+
+                <div class="error-state hidden" id="errorState">
+                    <h3>Unable to load personas</h3>
+                    <p id="errorMessage">Check your backend connection and try again.</p>
+                    <button class="secondary-button" id="retryButton">Try Again</button>
+                </div>
+
+            </section>
+        </section>
+    </main>
+</div>
+
+<!-- Create Persona Modal -->
+<!-- Create Persona Modal -->
+<div class="modal-overlay hidden" id="createModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">PERSONA GENERATION</span>
+                <h2>Generate Synthetic Persona</h2>
+                <p>Provide three inputs to generate an AI-powered synthetic user.</p>
+            </div>
+            <button class="modal-close" data-close="createModal">×</button>
+        </div>
+
+        <form id="createPersonaForm">
+
+            <div class="form-group">
+                <label for="personaRole">Role *</label>
+                <input
+                    type="text"
+                    id="personaRole"
+                    name="role"
+                    placeholder="e.g. E-commerce Customer"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="personaExperience">Experience *</label>
+                <input
+                    type="text"
+                    id="personaExperience"
+                    name="experience"
+                    placeholder="e.g. Beginner, 2 years of experience"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="personaGoal">Goal *</label>
+                <textarea
+                    id="personaGoal"
+                    name="goal"
+                    rows="4"
+                    placeholder="What does this user want to achieve?"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button
+                    type="button"
+                    class="secondary-button"
+                    data-close="createModal"
+                >Cancel</button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="createSubmitButton"
+                >Generate Persona</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+<!-- Persona Details Modal -->
+<div class="modal-overlay hidden" id="detailsModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">PERSONA PROFILE</span>
+                <h2 id="detailsName">Persona Details</h2>
+            </div>
+            <button class="modal-close" data-close="detailsModal">×</button>
+        </div>
+        <div id="detailsContent"></div>
+        <div class="form-actions">
+            <button class="secondary-button" data-close="detailsModal">Close</button>
+            <button class="primary-button" id="detailsEditButton">Edit Persona</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Persona Modal -->
+<div class="modal-overlay hidden" id="editModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">PROFILE MANAGEMENT</span>
+                <h2>Edit persona</h2>
+            </div>
+            <button class="modal-close" data-close="editModal">×</button>
+        </div>
+
+        <form id="editPersonaForm">
+            <input type="hidden" id="editPersonaId">
+
+            <div class="form-group">
+                <label for="editRole">Role</label>
+                <input id="editRole" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editExperience">Experience Level</label>
+                <input id="editExperience">
+            </div>
+
+            <div class="form-group">
+                <label for="editSkills">Skills</label>
+                <textarea id="editSkills" rows="2"
+                        placeholder="Research, communication, technical skills"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="editGoals">Goals</label>
+                <textarea id="editGoals" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="editPreferences">Preferences</label>
+                <textarea id="editPreferences" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="editChallenges">Challenges</label>
+                <textarea id="editChallenges" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="editWorkingStyle">Working Style</label>
+                <textarea id="editWorkingStyle" rows="2"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-button"
+                        data-close="editModal">Cancel</button>
+                <button type="submit" class="primary-button"
+                        id="editSubmitButton">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/personas.js"></script>
+</body>
+</html>

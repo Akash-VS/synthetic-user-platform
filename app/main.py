@@ -1,4 +1,18 @@
+import sys
+import asyncio
 
+if sys.platform == "win32":
+    asyncio.set_event_loop_policy(
+        asyncio.WindowsProactorEventLoopPolicy()
+    )
+
+from app.routes.feature_routes import router as feature_router
+
+from app.routes.report_routes import router as report_router
+from app.routes.evaluation_routes import router as evaluation_router
+from app.routes.website_simulation_routes import (
+    router as website_simulation_router,
+)
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 from app.database.repository import archive_persona
@@ -12,6 +26,12 @@ from app.database.repository import restore_persona
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from app.routes.simulation_routes import router as simulation_router
+
+from app.routes.website_routes import router as website_router
+
+from app.routes.website_analysis_routes import router as website_analysis_router
 
 
 
@@ -31,6 +51,10 @@ from app.database.module2_repository import (
     get_persona_memories,
     save_persona_memory,
     get_profile,
+)
+
+from app.database.simulation_repository import (
+    initialize_simulation_tables,
 )
 
 from typing import Literal
@@ -63,6 +87,17 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+app.include_router(simulation_router)
+app.include_router(website_simulation_router)
+app.include_router(website_router)
+app.include_router(feature_router)
+app.include_router(website_analysis_router)
+app.include_router(report_router)
+app.include_router(evaluation_router)
+
+
 
 
 class PersonaRequest(BaseModel):
@@ -198,8 +233,9 @@ class SurveyRequest(BaseModel):
 
 
 @app.on_event("startup")
-def initialize_module2():
+def initialize_database_tables():
     initialize_module2_tables()
+    initialize_simulation_tables()
 
 
 @app.post("/api/personas/{persona_id}/psychological-profile")

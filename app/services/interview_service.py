@@ -1,9 +1,5 @@
 
-import os
 import json
-
-from dotenv import load_dotenv
-from google import genai
 
 from app.database.repository import get_persona
 from app.database.module2_repository import (
@@ -11,8 +7,7 @@ from app.database.module2_repository import (
     get_persona_memories,
     save_interview_response,
 )
-
-load_dotenv()
+from app.services.llm_provider import generate_ai_response
 
 
 def generate_interview_response(persona_id: int, question: str):
@@ -28,18 +23,6 @@ def generate_interview_response(persona_id: int, question: str):
 
     # Retrieve previous preferences, interviews, and survey answers.
     memories = get_persona_memories(persona_id, limit=30)
-
-    keys = [
-        key.strip()
-        for key in os.getenv("GEMINI_API_KEYS", "").split(",")
-        if key.strip()
-    ]
-    model = os.getenv("GEMINI_MODEL")
-
-    if not keys or not model:
-        raise ValueError("Gemini configuration is missing")
-
-    client = genai.Client(api_key=keys[0])
 
     memory_context = json.dumps(
         memories,
@@ -76,15 +59,13 @@ Instructions:
 8. Return only the simulated answer.
 """
 
-    result = client.models.generate_content(
-        model=model,
-        contents=prompt,
+    answer = generate_ai_response(
+        prompt,
+        task="interview",
     )
 
-    if not result.text:
-        raise RuntimeError("Gemini returned an empty response")
-
-    answer = result.text.strip()
+    if not answer:
+        raise RuntimeError("AI returned an empty interview response")
 
     response_id = save_interview_response(
         persona_id,

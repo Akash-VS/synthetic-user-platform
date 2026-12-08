@@ -7,6 +7,8 @@ from google.genai import types
 from pydantic import BaseModel, Field
 from typing import Literal
 
+from app.services.llm_provider import generate_ai_response
+
 from app.database.repository import get_persona
 from app.database.module2_repository import (
     get_profile,
@@ -141,23 +143,24 @@ profile_contradiction, memory_contradiction,
 history_contradiction, unsupported_claim
 """
 
-    result = client.models.generate_content(
-        model=model,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.2,
-        ),
+    
+    response_text = generate_ai_response(
+        prompt,
+        task="consistency_validation",
+        json_mode=True,
+        temperature=0.2,
     )
 
-    if not result.text:
-        raise RuntimeError("Gemini returned an empty validation result")
+    if not response_text:
+        raise RuntimeError(
+            "AI returned an empty consistency validation result."
+        )
 
     try:
-        report = ConsistencyReport.model_validate_json(result.text)
+        report = ConsistencyReport.model_validate_json(response_text)
     except Exception as exc:
         raise RuntimeError(
-            "Gemini returned an invalid consistency report"
+            "AI returned an invalid consistency report."
         ) from exc
 
     report_data = report.model_dump()

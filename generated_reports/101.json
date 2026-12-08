@@ -1,0 +1,167 @@
+{
+    "report_title": "Synthetic User Research Report",
+    "generated_at": "2026-12-03T16:55:39.923616+00:00",
+    "simulation_id": "101",
+    "product_name": "Canva",
+    "total_users": 1,
+    "average_satisfaction": 4,
+    "summary": "One synthetic user tested Canva. Average satisfaction: 4.0/5. Lowest-rated feature: Collaboration.",
+    "feature_evaluations": [
+        {
+            "persona_name": "Priya Sharma",
+            "feature_name": "Template Library",
+            "rating": 5,
+            "experience": "The template library was easy to explore and offered many useful designs.",
+            "problem": "",
+            "suggestion": "Add more personalized template recommendations."
+        },
+        {
+            "persona_name": "Priya Sharma",
+            "feature_name": "Drag and Drop Editor",
+            "rating": 4,
+            "experience": "Editing elements was intuitive and responsive.",
+            "problem": "Precise alignment can be difficult.",
+            "suggestion": "Provide better alignment guides."
+        },
+        {
+            "persona_name": "Priya Sharma",
+            "feature_name": "Collaboration",
+            "rating": 3,
+            "experience": "Sharing designs was straightforward, but collaboration controls could be clearer.",
+            "problem": "Version history is difficult to locate.",
+            "suggestion": "Make version history more visible."
+        }
+    ],
+    "common_problems": [
+        "Precise alignment can be difficult.",
+        "Version history is difficult to locate."
+    ],
+    "common_suggestions": [
+        "Provide better alignment guides.",
+        "Make version history more visible."
+    ],
+    "feedback_analysis": {
+        "total_users": 1,
+        "average_satisfaction": 4,
+        "feature_analysis": [
+            {
+                "feature_name": "Template Library",
+                "average_rating": 5,
+                "total_ratings": 1,
+                "highest_rating": 5,
+                "lowest_rating": 5
+            },
+            {
+                "feature_name": "Drag and Drop Editor",
+                "average_rating": 4,
+                "total_ratings": 1,
+                "highest_rating": 4,
+                "lowest_rating": 4
+            },
+            {
+                "feature_name": "Collaboration",
+                "average_rating": 3,
+                "total_ratings": 1,
+                "highest_rating": 3,
+                "lowest_rating": 3
+            }
+        ],
+        "highest_rated_feature": {
+            "feature_name": "Template Library",
+            "average_rating": 5,
+            "total_ratings": 1,
+            "highest_rating": 5,
+            "lowest_rating": 5
+        },
+        "lowest_rated_feature": {
+            "feature_name": "Collaboration",
+            "average_rating": 3,
+            "total_ratings": 1,
+            "highest_rating": 3,
+            "lowest_rating": 3
+        },
+        "common_problems": [
+            {
+                "problem": "Precise alignment can be difficult.",
+                "persona_count": 1
+            },
+            {
+                "problem": "Version history is difficult to locate.",
+                "persona_count": 1
+            }
+        ],
+        "common_suggestions": [
+            {
+                "suggestion": "Provide better alignment guides.",
+                "persona_count": 1
+            },
+            {
+                "suggestion": "Make version history more visible.",
+                "persona_count": 1
+            }
+        ]
+    },
+    "persona_results": [
+        {
+            "persona_id": 14,
+            "persona_name": "Priya Sharma",
+            "feature_evaluations": [
+                {
+                    "feature_name": "Template Library",
+                    "rating": 5,
+                    "experience": "The template library was easy to explore and offered many useful designs.",
+                    "problem": "",
+                    "suggestion": "Add more personalized template recommendations."
+                },
+                {
+                    "feature_name": "Drag and Drop Editor",
+                    "rating": 4,
+                    "experience": "Editing elements was intuitive and responsive.",
+                    "problem": "Precise alignment can be difficult.",
+                    "suggestion": "Provide better alignment guides."
+                },
+                {
+                    "feature_name": "Collaboration",
+                    "rating": 3,
+                    "experience": "Sharing designs was straightforward, but collaboration controls could be clearer.",
+                    "problem": "Version history is difficult to locate.",
+                    "suggestion": "Make version history more visible."
+                }
+            ],
+            "journey": [
+                {
+                    "step_number": 1,
+                    "action": "Opened Canva and explored the homepage.",
+                    "decision": "Explore available templates.",
+                    "reason": "Templates provide a quick starting point.",
+                    "difficulty": "low"
+                },
+                {
+                    "step_number": 2,
+                    "action": "Selected a presentation template and edited its content.",
+                    "decision": "Continue customizing the presentation.",
+                    "reason": "The editor was easy to understand.",
+                    "difficulty": "low"
+                },
+                {
+                    "step_number": 3,
+                    "action": "Opened sharing options and explored collaboration.",
+                    "decision": "Continue using Canva.",
+                    "reason": "The collaboration feature was useful despite some limitations.",
+                    "difficulty": "medium"
+                }
+            ],
+            "overall_satisfaction": 4,
+            "purchase_decision": "Would continue using",
+            "feedback": "Canva provides an accessible design experience with useful templates and editing tools. Collaboration could be improved.",
+            "main_problems": [
+                "Precise alignment can be difficult.",
+                "Version history is difficult to locate."
+            ],
+            "suggestions": [
+                "Provide better alignment guides.",
+                "Make version history more visible."
+            ]
+        }
+    ]
+}

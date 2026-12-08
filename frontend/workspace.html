@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071426">
+
+    <title>Dashboard | PersonaForge</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="css/workspace.css">
+
+    <!-- Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- BRAND -->
+        <a href="index.html" class="side-brand">
+            <div class="brand-symbol">P</div>
+            <span>PERSONA<span class="brand-accent">FORGE</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <!-- MAIN NAVIGATION -->
+        <nav class="side-navigation">
+
+            <!-- OVERVIEW -->
+            <a href="workspace.html" class="side-link active">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </a>
+
+            <!-- RESEARCH -->
+            <div class="nav-group-label">RESEARCH</div>
+
+            <a href="pages/personas.html" class="side-link">
+                <i data-lucide="users"></i>
+                <span>Persona Studio</span>
+            </a>
+
+            <!-- MILESTONE: WEBSITE RESEARCH -->
+            <a href="pages/research-lab.html" class="side-link">
+                <i data-lucide="globe"></i>
+                <span>Research Lab</span>
+            </a>
+
+            <!-- MILESTONE 2: RESEARCH LAB -->
+            <a href="pages/website-research.html" class="side-link">
+                <i data-lucide="brain"></i>
+                <span>Website Research</span>
+            </a>
+
+
+
+
+
+            <!-- INTELLIGENCE -->
+            <div class="nav-group-label">INTELLIGENCE</div>
+
+            <a href="pages/analytics.html" class="side-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Analytics & Insights</span>
+            </a>
+
+            
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span>Research engine</span>
+                <strong id="backendStatus">Checking</strong>
+            </div>
+
+            <a href="index.html" class="side-link back-link">
+                <i data-lucide="arrow-left"></i>
+                <span>Back to website</span>
+            </a>
+
+            <div class="user-profile">
+
+                <div class="user-avatar">R</div>
+
+                <div class="user-details">
+                    <strong>Researcher</strong>
+                    <span>Workspace account</span>
+                </div>
+
+                <i data-lucide="more-horizontal"></i>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN APPLICATION -->
+    <main class="main-area">
+
+        <!-- TOP NAVIGATION -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="icon-button mobile-menu"
+                    id="menuToggle"
+                    aria-label="Toggle sidebar">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong>Overview</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    AI ENGINE
+                </div>
+
+                <button
+                    class="icon-button"
+                    id="refreshDashboard"
+                    title="Refresh dashboard">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                </button>
+
+                <button
+                    class="icon-button"
+                    title="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </button>
+
+                <div class="top-avatar">R</div>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <div>
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        SYNTHETIC USER RESEARCH PLATFORM
+                    </div>
+
+                    <h1>
+                        Research <span>Workspace.</span>
+                    </h1>
+
+                    <p>
+                        Generate virtual users, simulate product experiences
+                        and uncover insights before launching your product.
+                    </p>
+
+                </div>
+
+                <a href="pages/website-research.html" class="primary-button">
+
+                    <i data-lucide="plus"></i>
+
+                    New Research
+
+                </a>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <!-- TOTAL PERSONAS -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon blue">
+                            <i data-lucide="users"></i>
+                        </div>
+
+                        <span class="stat-tag">PERSONAS</span>
+
+                    </div>
+
+                    <div class="stat-value" id="totalPersonas">--</div>
+
+                    <div class="stat-title">
+                        Generated Personas
+                    </div>
+
+                    <div class="stat-foot">
+                        Your synthetic user population
+                    </div>
+
+                </article>
+
+                <!-- REPORTS -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon cyan">
+                            <i data-lucide="flask-conical"></i>
+                        </div>
+
+                        <span class="stat-tag">RESEARCH</span>
+
+                    </div>
+
+                    <div class="stat-value" id="totalReports">--</div>
+
+                    <div class="stat-title">
+                        Research Reports
+                    </div>
+
+                    <div class="stat-foot">
+                        Saved research outputs
+                    </div>
+
+                </article>
+
+                <!-- ACTIVE PERSONAS -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon purple">
+                            <i data-lucide="brain"></i>
+                        </div>
+
+                        <span class="stat-tag">INTELLIGENCE</span>
+
+                    </div>
+
+                    <div class="stat-value" id="totalActivePersonas">--</div>
+
+                    <div class="stat-title">
+                        Active Personas
+                    </div>
+
+                    <div class="stat-foot">
+                        Available for simulations
+                    </div>
+
+                </article>
+
+                <!-- SYSTEM STATUS -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon orange">
+                            <i data-lucide="activity"></i>
+                        </div>
+
+                        <span class="stat-tag">SYSTEM</span>
+
+                    </div>
+
+                    <div class="stat-value system-value" id="systemStatus">
+                        --
+                    </div>
+
+                    <div class="stat-title">
+                        Backend Connection
+                    </div>
+
+                    <div class="stat-foot" id="systemDescription">
+                        Checking API availability
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- QUICK ACTIONS + CHART -->
+            <section class="dashboard-grid">
+
+                <!-- QUICK ACTIONS -->
+                <div class="panel quick-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="panel-kicker">GET STARTED</span>
+                            <h2>Research tools</h2>
+                        </div>
+
+                        <span class="panel-subtitle">
+                            Choose your workflow
+                        </span>
+
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <!-- GENERATE PERSONAS -->
+                        <a href="pages/personas.html" class="action-card">
+
+                            <div class="action-icon blue">
+                                <i data-lucide="user-plus"></i>
+                            </div>
+
+                            <div>
+                                <strong>Generate Personas</strong>
+                                <span>Create intelligent synthetic users</span>
+                            </div>
+
+                            <i data-lucide="arrow-up-right" class="action-arrow"></i>
+
+                        </a>
+
+                        <!-- WEBSITE ANALYSIS -->
+                        <a href="pages/website-research.html" class="action-card">
+
+                            <div class="action-icon cyan">
+                                <i data-lucide="scan-search"></i>
+                            </div>
+
+                            <div>
+                                <strong>Analyze Website</strong>
+                                <span>Inspect a product and discover features</span>
+                            </div>
+
+                            <i data-lucide="arrow-up-right" class="action-arrow"></i>
+
+                        </a>
+
+                        <!-- SIMULATION -->
+                        <a href="pages/website-research.html" class="action-card">
+
+                            <div class="action-icon purple">
+                                <i data-lucide="flask-conical"></i>
+                            </div>
+
+                            <div>
+                                <strong>Run Simulation</strong>
+                                <span>Test products with virtual users</span>
+                            </div>
+
+                            <i data-lucide="arrow-up-right" class="action-arrow"></i>
+
+                        </a>
+
+                        <!-- REPORTS -->
+                        <a href="pages/analytics.html" class="action-card">
+
+                            <div class="action-icon orange">
+                                <i data-lucide="file-text"></i>
+                            </div>
+
+                            <div>
+                                <strong>Generate Report</strong>
+                                <span>Turn research into useful insights</span>
+                            </div>
+
+                            <i data-lucide="arrow-up-right" class="action-arrow"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- PERSONA CHART -->
+                <div class="panel chart-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="panel-kicker">USER POPULATION</span>
+                            <h2>Persona overview</h2>
+                        </div>
+
+                        <span class="chart-label">
+                            Live data
+                        </span>
+
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="personaChart"></canvas>
+                    </div>
+
+                    <div class="chart-legend">
+
+                        <span>
+                            <i class="legend-dot active-dot"></i>
+                            Active
+                        </span>
+
+                        <span>
+                            <i class="legend-dot archived-dot"></i>
+                            Archived
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RECENT PERSONAS -->
+            <section class="panel recent-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="panel-kicker">YOUR USER POPULATION</span>
+                        <h2>Recent personas</h2>
+                    </div>
+
+                    <a href="pages/personas.html" class="text-action">
+
+                        View all
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>PERSONA</th>
+                                <th>PROFESSION</th>
+                                <th>EXPERIENCE</th>
+                                <th>STATUS</th>
+                                <th>PROFILE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentPersonas">
+
+                            <tr>
+                                <td colspan="5" class="loading-cell">
+                                    Loading personas...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- BOTTOM INFORMATION -->
+            <section class="bottom-grid">
+
+                <!-- RESEARCH PRINCIPLE -->
+                <div class="panel insight-panel">
+
+                    <div class="insight-symbol">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+
+                    <div>
+
+                        <span class="panel-kicker">
+                            RESEARCH PRINCIPLE
+                        </span>
+
+                        <h3>
+                            Validate before you launch.
+                        </h3>
+
+                        <p>
+                            Synthetic simulations can help identify potential
+                            usability issues early. Validate important findings
+                            with real users whenever possible.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- SYSTEM STATUS -->
+                <div class="panel system-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="panel-kicker">CONNECTION</span>
+                            <h2>System status</h2>
+                        </div>
+
+                        <i
+                            data-lucide="server"
+                            class="system-heading-icon">
+                        </i>
+
+                    </div>
+
+                    <div class="system-row">
+
+                        <span>FastAPI backend</span>
+
+                        <strong id="apiStatusText">
+                            Checking
+                        </strong>
+
+                    </div>
+
+                    <div class="system-row">
+
+                        <span>Persona service</span>
+
+                        <strong id="personaServiceText">
+                            Waiting
+                        </strong>
+
+                    </div>
+
+                    <div class="system-row">
+
+                        <span>Reports service</span>
+
+                        <strong id="reportServiceText">
+                            Waiting
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="workspace-footer">
+
+                <span>
+                    PERSONAFORGE © <span id="year"></span>
+                </span>
+
+                <span>
+                    AI-POWERED SYNTHETIC USER RESEARCH
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="js/workspace.js"></script>
+
+<!-- INITIALIZE ICONS -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+</script>
+
+</body>
+</html>

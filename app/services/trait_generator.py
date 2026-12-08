@@ -12,6 +12,7 @@ from functools import lru_cache
 from typing import Any
 
 import spacy
+from app.services.llm_provider import generate_ai_response
 
 from app.database.repository import get_persona
 from app.database.module2_repository import save_profile
@@ -573,26 +574,27 @@ Use the actual persona_id provided above. Do not return Markdown,
 code fences, additional fields, or a separate review.
 """
 
-    # 3. Ask Gemini to generate the final profile.
+    
+    # 3. Ask the central AI provider to generate the final profile.
     try:
-        client = genai.Client(api_key=api_keys[0])
-
-        response = client.models.generate_content(
-            model=model,
-            contents=prompt,
-            config={"response_mime_type": "application/json"},
+        response_text = generate_ai_response(
+            prompt,
+            task="psychological_profile",
+            json_mode=True,
+            temperature=0.2,
         )
 
-        response_text = response.text
         if not response_text or not response_text.strip():
-            raise RuntimeError("Gemini returned an empty profile response.")
+            raise RuntimeError(
+                "AI returned an empty profile response."
+            )
 
         result = json.loads(response_text)
 
         # Reject a response for a different persona.
         if result.get("persona_id") != persona_id:
             raise RuntimeError(
-                "Gemini returned a profile with a mismatched persona_id."
+                "AI returned a profile with a mismatched persona_id."
             )
 
         # 4. Validate against the existing schema.
@@ -600,18 +602,18 @@ code fences, additional fields, or a separate review.
             profile = PsychologicalProfile.model_validate(result)
         except ValidationError as exc:
             raise RuntimeError(
-                "Gemini returned a profile that failed schema validation."
+                "AI returned a profile that failed schema validation."
             ) from exc
 
     except RuntimeError:
         raise
     except Exception as exc:
         raise RuntimeError(
-            f"Gemini could not generate the final psychological profile: "
+            f"AI could not generate the final psychological profile: "
             f"{type(exc).__name__}: {exc}"
         ) from exc
 
-    # 5. Persist Gemini's validated FINAL profile, not the initial scores.
+    # 5. Persist the validated FINAL profile.
     save_profile(profile)
 
     return profile

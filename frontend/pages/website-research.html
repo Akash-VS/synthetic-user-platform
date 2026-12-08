@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061329">
+    <title>Website Research | PersonaForge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/website-research.css">
+</head>
+
+<body>
+<div class="page-layout">
+
+    <aside class="sidebar">
+        <a href="../workspace.html" class="brand">
+            <span class="brand-logo">P</span>
+            <span>PERSONA<span class="brand-accent">FORGE</span></span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <a href="../workspace.html" class="nav-link">⌂ Overview</a>
+            
+            <a href="website-research.html" class="nav-link active">◎ Website Research</a>
+           
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection">
+                <span class="status-dot" id="apiDot"></span>
+                <div>
+                    <strong id="apiStatus">Checking API</strong>
+                    <small>Backend connection</small>
+                </div>
+            </div>
+            <a href="../workspace.html" class="back-link">← Back to workspace</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Website Research</div>
+                <h1>Website Research</h1>
+                <p>Analyze websites, identify features and simulate synthetic user experiences.</p>
+            </div>
+            <span class="top-status">
+                <span class="status-dot" id="topApiDot"></span>
+                <span id="topApiStatus">Checking</span>
+            </span>
+        </header>
+
+        <!-- WORKFLOW STEPS -->
+        <div class="workflow-steps">
+            <div class="workflow-step active" data-step="1">
+                <span>01</span>
+                <div><strong>Website Analysis</strong><small>Inspect website</small></div>
+            </div>
+            <div class="workflow-line"></div>
+            <div class="workflow-step" data-step="2">
+                <span>02</span>
+                <div><strong>Feature Selection</strong><small>Choose features</small></div>
+            </div>
+            <div class="workflow-line"></div>
+            <div class="workflow-step" data-step="3">
+                <span>03</span>
+                <div><strong>Configuration</strong><small>Select personas</small></div>
+            </div>
+            <div class="workflow-line"></div>
+            <div class="workflow-step" data-step="4">
+                <span>04</span>
+                <div><strong>Simulation</strong><small>View feedback</small></div>
+            </div>
+        </div>
+
+        <!-- STEP 1: WEBSITE ANALYSIS -->
+        <section class="section-card" id="analysisSection">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">STEP 01</span>
+                    <h2>Analyze your website</h2>
+                    <p>Enter a public website URL to inspect its pages and identify product functionality.</p>
+                </div>
+                <span class="section-number">01</span>
+            </div>
+
+            <form id="websiteForm">
+                <label for="websiteUrl">Website URL</label>
+                <div class="url-row">
+                    <input
+                        type="url"
+                        id="websiteUrl"
+                        placeholder="https://example.com"
+                        required
+                    >
+                    <button type="submit" class="btn-primary" id="analyzeBtn">
+                        Analyze Website
+                    </button>
+                </div>
+            </form>
+
+            <div class="message" id="analysisMessage" aria-live="polite"></div>
+
+            <div class="analysis-overview" id="analysisOverview" hidden>
+                <div class="overview-item">
+                    <small>WEBSITE</small>
+                    <strong id="websiteName">-</strong>
+                </div>
+                <div class="overview-item">
+                    <small>PAGES DISCOVERED</small>
+                    <strong id="pageCount">0</strong>
+                </div>
+                <div class="overview-item">
+                    <small>FEATURES IDENTIFIED</small>
+                    <strong id="featureCount">0</strong>
+                </div>
+                <div class="overview-item">
+                    <small>ANALYSIS ID</small>
+                    <strong id="analysisId">-</strong>
+                </div>
+            </div>
+
+            <div class="details-grid" id="websiteDetails" hidden>
+                <div class="detail-box">
+                    <h3>Discovered Pages</h3>
+                    <div id="discoveredPages" class="detail-list"></div>
+                </div>
+                <div class="detail-box">
+                    <h3>AI Observations</h3>
+                    <div id="websiteObservations" class="detail-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: FEATURE SELECTION -->
+        <section class="section-card" id="featuresSection">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">STEP 02</span>
+                    <h2>Identify and select features</h2>
+                    <p>Choose the website features you want synthetic users to evaluate.</p>
+                </div>
+                <span class="section-number">02</span>
+            </div>
+
+            <div class="feature-toolbar">
+                <div>
+                    <strong id="selectedFeatureCount">0 features selected</strong>
+                    <small>Select between 1 and 20 features.</small>
+                </div>
+                <div class="toolbar-actions">
+                    <button type="button" class="btn-text" id="selectAllBtn">Select all</button>
+                    <button type="button" class="btn-text" id="clearFeaturesBtn">Clear</button>
+                </div>
+            </div>
+
+            <div class="feature-grid" id="featureList">
+                <div class="empty-state">
+                    Analyze a website to discover its features.
+                </div>
+            </div>
+
+            <div class="message" id="featureMessage" aria-live="polite"></div>
+
+            <div class="section-actions">
+                <button type="button" class="btn-primary" id="continueToConfigBtn" disabled>
+                    Continue to Simulation Configuration →
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 3: SIMULATION CONFIGURATION -->
+        <section class="section-card" id="configurationSection">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">STEP 03</span>
+                    <h2>Configure simulation</h2>
+                    <p>Choose whether one synthetic user or multiple users will evaluate the selected features.</p>
+                </div>
+                <span class="section-number">03</span>
+            </div>
+
+            <div class="simulation-mode-grid">
+                <label class="mode-card selected" id="singleModeCard">
+                    <input type="radio" name="simulationMode" value="single" checked>
+                    <span class="mode-icon">♙</span>
+                    <strong>Single User</strong>
+                    <small>Test with one synthetic persona.</small>
+                </label>
+
+                <label class="mode-card" id="multiModeCard">
+                    <input type="radio" name="simulationMode" value="multiple">
+                    <span class="mode-icon">♙♙</span>
+                    <strong>Multiple Users</strong>
+                    <small>Compare feedback from multiple personas.</small>
+                </label>
+            </div>
+
+            <div class="persona-toolbar">
+                <div>
+                    <h3>Select Personas</h3>
+                    <p>Personas are loaded from your Persona Studio.</p>
+                </div>
+                <button type="button" class="btn-secondary" id="refreshPersonasBtn">
+                    Refresh Personas
+                </button>
+            </div>
+
+            <div class="persona-list" id="personaList">
+                <div class="empty-state">Loading personas...</div>
+            </div>
+
+            <div class="manual-persona">
+                <h3>Enter Persona IDs manually</h3>
+                <p>Use this if your persona list cannot be loaded or if you already know the IDs.</p>
+                <label for="manualPersonaIds">Persona IDs</label>
+                <input
+                    type="text"
+                    id="manualPersonaIds"
+                    placeholder="Example: 1 or 1, 2, 3"
+                >
+                <small>For single-user mode, enter exactly one ID. For multiple-user mode, enter multiple IDs separated by commas.</small>
+            </div>
+
+            <div class="field-group task-field">
+                <label for="simulationTask">Simulation task</label>
+                <textarea
+                    id="simulationTask"
+                    rows="3"
+                    minlength="5"
+                    maxlength="1000"
+                >Explore the product and evaluate its selected features.</textarea>
+                <small>Describe what the synthetic users should do. Minimum 5 characters.</small>
+            </div>
+
+            <div class="selected-summary">
+                <div><small>SELECTED FEATURES</small><strong id="configFeatureCount">0</strong></div>
+                <div><small>SELECTED PERSONAS</small><strong id="configPersonaCount">0</strong></div>
+                <div><small>SIMULATION MODE</small><strong id="configMode">Single User</strong></div>
+            </div>
+
+            <div class="message" id="configurationMessage" aria-live="polite"></div>
+
+            <div class="section-actions">
+                <button type="button" class="btn-secondary" id="backToFeaturesBtn">← Back to Features</button>
+                <button type="button" class="btn-primary" id="runSimulationBtn" disabled>
+                    Run Simulation →
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 4: RESULTS -->
+        <section class="section-card" id="resultsSection">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">STEP 04</span>
+                    <h2>Simulation results</h2>
+                    <p>Review synthetic user experiences, feature ratings and common problems.</p>
+                </div>
+                <span class="section-number">04</span>
+            </div>
+
+            <div class="result-summary-grid">
+                <div class="result-stat">
+                    <small>SIMULATION ID</small>
+                    <strong id="resultSimulationId">-</strong>
+                </div>
+                <div class="result-stat">
+                    <small>PRODUCT</small>
+                    <strong id="resultProductName">-</strong>
+                </div>
+                <div class="result-stat">
+                    <small>TOTAL USERS</small>
+                    <strong id="resultTotalUsers">0</strong>
+                </div>
+                <div class="result-stat">
+                    <small>AVERAGE SATISFACTION</small>
+                    <strong id="resultSatisfaction">-</strong>
+                </div>
+            </div>
+
+            <div class="result-block">
+                <h3>Simulation Summary</h3>
+                <p id="simulationSummary">No simulation has been completed yet.</p>
+            </div>
+
+            <div class="result-block">
+                <h3>Feature Evaluations</h3>
+                <div id="featureEvaluations" class="user-results"></div>
+            </div>
+
+            <div class="result-block">
+                <h3>User Journey</h3>
+                <div id="userJourneys" class="user-results"></div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-box">
+                    <h3>Common Problems</h3>
+                    <div id="commonProblems" class="detail-list"></div>
+                </div>
+                <div class="detail-box">
+                    <h3>Common Suggestions</h3>
+                    <div id="commonSuggestions" class="detail-list"></div>
+                </div>
+            </div>
+
+            <div class="result-block">
+                <h3>Feedback Analysis</h3>
+                <div id="feedbackAnalysis" class="result-output">No feedback analysis available.</div>
+            </div>
+
+            <div class="section-actions">
+                <button type="button" class="btn-secondary" id="newResearchBtn">
+                    Start New Research
+                </button>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>PERSONAFORGE © <span id="currentYear"></span></span>
+            <span>SYNTHETIC USER RESEARCH PLATFORM</span>
+        </footer>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/website-research.js"></script>
+</body>
+</html>

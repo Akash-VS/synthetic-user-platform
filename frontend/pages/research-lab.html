@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Lab | PersonaForge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/research-lab.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">P</span>
+            <span>Persona<span class="brand-highlight">Forge</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="../workspace.html" class="nav-link">
+                <span>⌂</span> Overview
+            </a>
+
+
+
+            <a href="research-lab.html" class="nav-link active">
+                <span>◈</span> Research Lab
+            </a>
+
+           
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="api-status">
+                <span class="status-indicator" id="apiIndicator"></span>
+                <div>
+                    <strong id="apiStatus">Checking API...</strong>
+                    <small>Backend connection</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span> Research Lab
+            </div>
+
+            <span class="topbar-tag">MILESTONE 02</span>
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE HEADER -->
+            <div class="page-heading">
+                <div class="eyebrow">
+                    MILESTONE 02 · BEHAVIORAL RESEARCH
+                </div>
+
+                <h1>
+                    Welcome to the <span>Research Lab.</span>
+                </h1>
+
+                <p>
+                    Explore synthetic psychological profiles, conduct interviews
+                    and surveys, manage persona memories, and validate behavioral
+                    consistency.
+                </p>
+            </div>
+
+            <!-- BANNER -->
+            <section class="research-banner">
+                <div>
+                    <span class="banner-label">CURRENT MILESTONE</span>
+
+                    <h2>Behavioral & Psychological Simulation</h2>
+
+                    <p>
+                        Understand how synthetic users think, respond,
+                        remember, and make decisions.
+                    </p>
+                </div>
+
+                <div class="banner-number">
+                    02<span>/04</span>
+                </div>
+            </section>
+
+            <!-- PERSONA ID -->
+            <section class="panel persona-selector">
+
+                <div class="selector-icon">♙</div>
+
+                <div class="selector-content">
+
+                    <h3>Research Subject</h3>
+
+                    <p>
+                        Enter the Persona ID generated in Milestone 1.
+                        The same ID will be used for all research operations.
+                    </p>
+
+                    <label for="personaId">Persona ID</label>
+
+                    <div class="persona-id-row">
+                        <input
+                            type="number"
+                            id="personaId"
+                            min="1"
+                            step="1"
+                            placeholder="Enter Persona ID"
+                        >
+
+                        <button
+                            class="secondary-button"
+                            id="loadPersonaButton"
+                            type="button"
+                        >
+                            Load Persona
+                        </button>
+                    </div>
+
+                    <div id="personaInfo" class="persona-info hidden"></div>
+
+                </div>
+            </section>
+
+            <!-- PSYCHOLOGICAL PROFILE -->
+            <section class="panel research-panel">
+
+                <div class="research-heading">
+                    <div class="research-icon purple">✧</div>
+
+                    <div>
+                        <h2>Psychological Profile</h2>
+                        <p>
+                            Generate a psychological profile for your selected persona.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="research-description">
+                    Generate the psychological characteristics and behavioral
+                    tendencies of the selected synthetic persona.
+                </p>
+
+                <button
+                    class="primary-button"
+                    id="profileAction"
+                    type="button"
+                >
+                    ✦ Generate Psychological Profile
+                </button>
+
+                <div class="research-result hidden" id="profileResult">
+                    <h3>Generated Psychological Profile</h3>
+                    <pre class="result-content"></pre>
+                </div>
+
+            </section>
+
+            <!-- INTERVIEW AND SURVEY -->
+            <div class="research-grid">
+
+                <!-- INTERVIEW -->
+                <section class="panel research-panel">
+
+                    <div class="research-heading">
+                        <div class="research-icon blue">◉</div>
+
+                        <div>
+                            <h2>Synthetic Interview</h2>
+                            <p>
+                                Ask questions and simulate user responses.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="interviewForm">
+
+                        <div class="form-group">
+                            <label for="interviewQuestion">
+                                Interview Question *
+                            </label>
+
+                            <textarea
+                                id="interviewQuestion"
+                                rows="4"
+                                required
+                                placeholder="What challenges do you face when using this product?"
+                            ></textarea>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="primary-button full-button"
+                            id="interviewAction"
+                        >
+                            Generate Interview Response
+                        </button>
+
+                    </form>
+
+                    <div class="research-result hidden" id="interviewResult">
+                        <h3>Interview Response</h3>
+                        <pre class="result-content"></pre>
+                    </div>
+
+                </section>
+
+                <!-- SURVEY -->
+                <section class="panel research-panel">
+
+                    <div class="research-heading">
+                        <div class="research-icon cyan">▤</div>
+
+                        <div>
+                            <h2>Synthetic Survey</h2>
+                            <p>
+                                Generate simulated survey responses.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="surveyForm">
+
+                        <div id="surveyQuestions">
+
+                            <div class="survey-question">
+
+                                <div class="survey-question-header">
+                                    <label>Question 1 *</label>
+                                </div>
+
+                                <textarea
+                                    class="survey-question-text"
+                                    rows="3"
+                                    required
+                                    placeholder="Enter your survey question..."
+                                ></textarea>
+
+                                <label>Question Type</label>
+
+                                <select class="survey-question-type">
+                                    <option value="text">Text</option>
+                                </select>
+
+                                <label>
+                                    Options (comma-separated, if applicable)
+                                </label>
+
+                                <input
+                                    class="survey-question-options"
+                                    placeholder="Option 1, Option 2, Option 3"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="add-question-button"
+                            id="addSurveyQuestion"
+                        >
+                            + Add Question
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary-button full-button"
+                            id="surveyAction"
+                        >
+                            Generate Survey Responses
+                        </button>
+
+                    </form>
+
+                    <div class="research-result hidden" id="surveyResult">
+                        <h3>Survey Responses</h3>
+                        <pre class="result-content"></pre>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- MEMORY SYSTEM -->
+            <section class="panel research-panel">
+
+                <div class="research-heading">
+                    <div class="research-icon orange">◈</div>
+
+                    <div>
+                        <h2>Persona Memory System</h2>
+                        <p>
+                            Store and retrieve memories to maintain consistent
+                            synthetic user behavior.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="memory-grid">
+
+                    <!-- VIEW MEMORIES -->
+                    <div class="memory-card">
+
+                        <h3>View Stored Memories</h3>
+
+                        <p>
+                            Retrieve memories associated with this persona.
+                        </p>
+
+                        <div class="form-group">
+                            <label for="memoryLimit">
+                                Memory Limit
+                            </label>
+
+                            <input
+                                type="number"
+                                id="memoryLimit"
+                                min="1"
+                                max="200"
+                                value="20"
+                            >
+                        </div>
+
+                        <button
+                            class="secondary-button full-button"
+                            id="loadMemoriesButton"
+                            type="button"
+                        >
+                            View Memories
+                        </button>
+
+                    </div>
+
+                    <!-- CREATE MEMORY -->
+                    <div class="memory-card">
+
+                        <h3>Create New Memory</h3>
+
+                        <p>
+                            Add information to the persona's memory.
+                        </p>
+
+                        <form id="memoryForm">
+
+                            <div class="form-group">
+                                <label for="memoryType">
+                                    Memory Type *
+                                </label>
+
+                                <input
+                                    id="memoryType"
+                                    required
+                                    placeholder="e.g. preference"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="memoryContent">
+                                    Memory Content *
+                                </label>
+
+                                <textarea
+                                    id="memoryContent"
+                                    rows="3"
+                                    required
+                                    placeholder="Describe the memory..."
+                                ></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="memorySourceId">
+                                    Source ID *
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="memorySourceId"
+                                    min="1"
+                                    step="1"
+                                    required
+                                    placeholder="Enter source ID"
+                                >
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="primary-button full-button"
+                                id="saveMemoryButton"
+                            >
+                                Save Memory
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <div class="research-result hidden" id="memoryResult">
+                    <h3>Memory Result</h3>
+                    <pre class="result-content"></pre>
+                </div>
+
+            </section>
+
+            <!-- CONSISTENCY VALIDATION -->
+            <section class="panel research-panel">
+
+                <div class="research-heading">
+                    <div class="research-icon green">✓</div>
+
+                    <div>
+                        <h2>Persona Consistency Validation</h2>
+                        <p>
+                            Evaluate whether a response is consistent with
+                            the persona's behavioral context.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="validationForm">
+
+                    <div class="form-group">
+                        <label for="validationResponse">
+                            Response to Validate *
+                        </label>
+
+                        <textarea
+                            id="validationResponse"
+                            rows="4"
+                            required
+                            placeholder="Enter a response to validate..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responseType">
+                            Response Type
+                        </label>
+
+                        <input
+                            id="responseType"
+                            value="general"
+                            placeholder="general"
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="validateAction"
+                    >
+                        Validate Consistency
+                    </button>
+
+                </form>
+
+                <div class="research-result hidden" id="validationResult">
+                    <h3>Consistency Validation Result</h3>
+                    <pre class="result-content"></pre>
+                </div>
+
+            </section>
+
+            <!-- VALIDATION REPORT -->
+            <section class="panel research-panel">
+
+                <div class="research-heading">
+                    <div class="research-icon purple">▥</div>
+
+                    <div>
+                        <h2>Validation Report</h2>
+                        <p>
+                            Retrieve the consistency evaluation report
+                            for the selected persona.
+                        </p>
+                    </div>
+                </div>
+
+                <button
+                    class="secondary-button"
+                    id="reportAction"
+                    type="button"
+                >
+                    View Validation Report
+                </button>
+
+                <div class="research-result hidden" id="reportResult">
+                    <h3>Persona Validation Report</h3>
+                    <pre class="result-content"></pre>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>PersonaForge · Research Lab</span>
+                <span>Milestone 02</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/research-lab.js"></script>
+
+</body>
+</html>

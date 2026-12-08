@@ -1,9 +1,6 @@
 
 import json
-import os
 
-from dotenv import load_dotenv
-from google import genai
 from pydantic import BaseModel, Field
 
 from app.database.repository import get_persona
@@ -12,8 +9,7 @@ from app.database.module2_repository import (
     get_persona_memories,
     save_survey_response,
 )
-
-load_dotenv()
+from app.services.llm_provider import generate_ai_response
 
 
 class SurveyQuestion(BaseModel):
@@ -38,16 +34,6 @@ def generate_survey_response(
 
     # Retrieve prior preferences, interview answers, and survey answers.
     memories = get_persona_memories(persona_id, limit=30)
-
-    keys = [
-        key.strip()
-        for key in os.getenv("GEMINI_API_KEYS", "").split(",")
-        if key.strip()
-    ]
-    model = os.getenv("GEMINI_MODEL")
-
-    if not keys or not model:
-        raise ValueError("Gemini configuration is missing")
 
     survey_questions = [
         question.model_dump() for question in questions
@@ -90,22 +76,20 @@ Instructions:
 10. These are synthetic responses, not real user research data.
 """
 
-    client = genai.Client(api_key=keys[0])
-
-    result = client.models.generate_content(
-        model=model,
-        contents=prompt,
-        config={"response_mime_type": "application/json"},
+    response = generate_ai_response(
+        prompt,
+        task="survey",
+        json_mode=True,
     )
 
-    if not result.text:
-        raise RuntimeError("Gemini returned an empty response")
+    if not response:
+        raise RuntimeError("AI returned an empty survey response")
 
     try:
-        data = json.loads(result.text)
+        data = json.loads(response)
     except json.JSONDecodeError as exc:
         raise ValueError(
-            "Gemini returned invalid survey JSON"
+            "AI returned invalid survey JSON"
         ) from exc
 
     if (
